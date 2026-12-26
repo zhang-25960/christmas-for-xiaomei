@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07130f">
+<title>给小煤的一份圣诞礼物</title>
+<style>
+:root{--bg:#07130f;--green:#153b2d;--green2:#24533e;--gold:#e8c987;--gold2:#fff0c7;--cream:#f6efdf}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:"PingFang SC","Microsoft YaHei",serif}
+body{min-height:100svh;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 42%,rgba(40,83,59,.42),transparent 48%),
+ radial-gradient(ellipse at 50% 100%,#10271d,transparent 58%),#07130f}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+.frame{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+.corner{position:fixed;width:100px;height:100px;border-color:rgba(232,201,135,.24);pointer-events:none}
+.corner.tl{top:18px;left:18px;border-top:1px solid;border-left:1px solid}
+.corner.br{bottom:18px;right:18px;border-bottom:1px solid;border-right:1px solid}
+.scene{width:min(100%,520px);text-align:center;position:relative;z-index:1}
+.kicker{font:10px/1.5 Arial,sans-serif;letter-spacing:.42em;color:#bca879;text-transform:uppercase}
+.rule{width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:17px auto 20px}
+h1{font-weight:400;letter-spacing:.18em;font-size:clamp(25px,6vw,34px);margin:0;color:#f6eddb}
+.intro{font-size:13px;letter-spacing:.12em;color:#b6c2b6;margin:13px 0 0}
+.gift-stage{height:350px;display:flex;align-items:center;justify-content:center;position:relative;margin:4px auto 0}
+.halo{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(229,190,112,.12),transparent 68%);filter:blur(5px)}
+.gift-button{position:relative;width:190px;height:190px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 24px 28px rgba(0,0,0,.35));transition:transform .5s}
+.gift-button:hover{transform:translateY(-5px)}
+.gift-button:focus-visible{outline:1px solid var(--gold);outline-offset:12px;border-radius:12px}
+.boxbody{position:absolute;left:22px;right:22px;bottom:20px;height:112px;background:linear-gradient(105deg,#8d1f2b,#bd3940 45%,#771c28);border:1px solid rgba(255,225,177,.55);box-shadow:inset 0 0 20px rgba(255,220,160,.1)}
+.boxbody:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:linear-gradient(90deg,#c6a05b,#f1d99a,#ad8144)}
+.lid{position:absolute;left:13px;right:13px;bottom:127px;height:34px;background:linear-gradient(100deg,#9b2631,#d34a4d 50%,#87202a);border:1px solid rgba(255,225,177,.7);transform-origin:8% 100%;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.lid:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:linear-gradient(90deg,#c6a05b,#f1d99a,#ad8144)}
+.ribbon{position:absolute;left:50%;bottom:157px;width:70px;height:42px;transform:translateX(-50%)}
+.ribbon:before,.ribbon:after{content:"";position:absolute;width:35px;height:25px;border:7px solid #e7ca87;border-radius:50% 50% 8% 50%;top:2px}
+.ribbon:before{right:31px;transform:rotate(22deg)}.ribbon:after{left:31px;transform:scaleX(-1) rotate(22deg)}
+.knot{position:absolute;z-index:2;width:15px;height:15px;background:#f0d99d;border-radius:50%;left:50%;top:12px;transform:translateX(-50%)}
+.tag{position:absolute;right:2px;bottom:34px;width:42px;height:55px;background:#ead9b4;color:#715b35;font:10px/1.2 serif;display:grid;place-items:center;transform:rotate(8deg);box-shadow:0 3px 9px #35151a}
+.tag:before{content:"";position:absolute;width:1px;height:23px;background:#d5bd8d;top:-20px;left:50%}
+.gift-button.open .lid{transform:translate(-8px,-92px) rotate(-24deg);opacity:.9}
+.gift-button.open .ribbon{transform:translate(-50%,-75px) rotate(-18deg);opacity:0;transition:all .45s}
+.gift-button.open{transform:translateY(40px) scale(.84);opacity:0;pointer-events:none}
+.opening-light{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffe8ad;box-shadow:0 0 30px 18px rgba(255,220,148,.55);opacity:0;transition:all 1s}
+.gift-button.open~.opening-light{opacity:1;transform:scale(13)}
+.instruction{font-size:12px;color:#b7ad91;letter-spacing:.15em;margin-top:-5px;transition:opacity .4s}
+.instruction span{display:inline-block;margin-left:7px;color:var(--gold);animation:nudge 1.5s infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity 1.2s .35s,transform 1.2s .35s,visibility 0s 1.55s}
+.reveal.show{opacity:1;visibility:visible;transform:none;transition-delay:.2s, .2s,0s}
+.tree{width:min(76vw,310px);height:280px;overflow:visible;filter:drop-shadow(0 0 18px rgba(232,201,135,.12))}
+.tree-light{animation:glimmer 2.6s ease-in-out infinite alternate}
+.tree-light:nth-child(2n){animation-delay:.8s}
+@keyframes glimmer{from{opacity:.35}to{opacity:1;filter:drop-shadow(0 0 6px #ffe3a0)}}
+.wish-title{font-size:clamp(24px,6vw,31px);font-weight:400;letter-spacing:.15em;color:var(--gold2);margin:4px 0 12px}
+.wish-copy{font-size:14px;line-height:2.1;letter-spacing:.08em;color:#e5dfcf;margin:0}
+.signature{font:11px Arial,sans-serif;letter-spacing:.3em;color:#a8b49f;margin-top:22px}
+.replay{border:1px solid rgba(232,201,135,.5);background:transparent;color:#dfc58d;padding:9px 20px;border-radius:30px;font-size:11px;letter-spacing:.14em;margin-top:20px;cursor:pointer}
+.replay:hover{background:rgba(232,201,135,.08)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-15px;color:#e8e6d9;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(240deg)}}
+.footer{position:fixed;bottom:26px;left:0;right:0;text-align:center;color:#718477;font:9px Arial,sans-serif;letter-spacing:.3em}
+@media(max-height:700px){.gift-stage{height:290px}.tree{height:220px}.footer{bottom:12px}.corner{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="noise"></div><div class="snow" id="snow"></div>
+<div class="corner tl"></div><div class="corner br"></div>
+<main class="frame">
+<section class="scene">
+  <div class="kicker">A LITTLE CHRISTMAS SURPRISE</div>
+  <div class="rule"></div>
+  <h1 id="headline">给小煤的一份礼物</h1>
+  <p class="intro" id="subline">在这个冬天，留一点温柔给你。</p>
+
+  <div class="gift-stage" id="giftStage">
+    <div class="halo"></div>
+    <button class="gift-button" id="gift" aria-label="拆开圣诞礼物">
+      <div class="boxbody"></div><div class="lid"></div>
+      <div class="ribbon"><i class="knot"></i></div>
+      <div class="tag">FOR<br>YOU</div>
+    </button>
+    <div class="opening-light"></div>
+  </div>
+  <div class="instruction" id="instruction">轻轻点开这份礼物 <span>↓</span></div>
+
+  <div class="reveal" id="reveal" aria-live="polite">
+    <svg class="tree" viewBox="0 0 320 290" role="img" aria-label="金色灯光装饰的圣诞树">
+      <defs>
+        <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#477653"/><stop offset=".55" stop-color="#1c563c"/><stop offset="1" stop-color="#0e3327"/></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bc"/><stop offset="1" stop-color="#c99b50"/></linearGradient>
+      </defs>
+      <ellipse cx="160" cy="270" rx="92" ry="9" fill="#000" opacity=".25"/>
+      <path d="M160 20 L115 92 L132 88 L83 157 L112 150 L58 225 L262 225 L208 150 L237 157 L188 88 L205 92Z" fill="url(#pine)" stroke="#789778" stroke-opacity=".45"/>
+      <path d="M151 220 L169 220 L174 266 L146 266Z" fill="#795238"/>
+      <path d="M160 4 L166 17 L180 18 L169 27 L173 41 L160 33 L147 41 L151 27 L140 18 L154 17Z" fill="url(#gold)" stroke="#fff0c5"/>
+      <path d="M160 46 C213 80 104 111 163 145 S108 186 164 219" fill="none" stroke="#d6b56f" stroke-width="2" stroke-dasharray="3 6" opacity=".8"/>
+      <path d="M113 112 Q160 141 207 112 M86 174 Q160 213 234 174" fill="none" stroke="#e6ce93" stroke-width="1.5" opacity=".75"/>
+      <g fill="#f0d99a">
+        <circle class="tree-light" cx="157" cy="69" r="3.8"/><circle class="tree-light" cx="188" cy="105" r="3.5"/>
+        <circle class="tree-light" cx="128" cy="130" r="3.8"/><circle class="tree-light" cx="178" cy="151" r="3.5"/>
+        <circle class="tree-light" cx="105" cy="183" r="3.6"/><circle class="tree-light" cx="207" cy="190" r="3.8"/>
+        <circle class="tree-light" cx="158" cy="202" r="3.5"/><circle class="tree-light" cx="142" cy="164" r="3"/>
+      </g>
+      <g fill="#a94b43" stroke="#e5bd82" stroke-width="1"><circle cx="142" cy="93" r="5"/><circle cx="197" cy="162" r="5"/><circle cx="122" cy="193" r="5"/></g>
+      <g fill="#d9b66f"><circle cx="179" cy="125" r="4"/><circle cx="153" cy="180" r="4"/><circle cx="224" cy="205" r="4"/></g>
+    </svg>
+    <div class="wish-title">小煤，圣诞快乐～</div>
+    <p class="wish-copy">愿这个冬天的风，吹来温柔与好运。<br>愿你每一天都开心，被爱意好好包围。<br>而我想把许多平凡的日子，<br>都慢慢过成和你有关的浪漫。</p>
+    <div class="signature">WITH LOVE · 2026</div>
+    <button class="replay" id="replay">再看一次这份惊喜</button>
+  </div>
+</section>
+</main>
+<div class="footer">MADE WITH LOVE</div>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){let f=document.createElement('i');f.className='flake';f.textContent=Math.random()>.5?'✧':'·';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*9)+'px';f.style.animationDuration=(9+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';snow.appendChild(f)}
+const gift=document.getElementById('gift'),reveal=document.getElementById('reveal');
+function openGift(){if(gift.classList.contains('open'))return;gift.classList.add('open');document.getElementById('instruction').style.opacity=0;document.getElementById('headline').textContent='这份心意，送给你';document.getElementById('subline').textContent='愿你拆开礼物的这一刻，刚好有一点点开心。';setTimeout(()=>{document.getElementById('giftStage').style.opacity=0;document.getElementById('giftStage').style.transition='opacity .8s';},650);setTimeout(()=>reveal.classList.add('show'),950)}
+gift.addEventListener('click',openGift);
+document.getElementById('replay').addEventListener('click',()=>{reveal.classList.remove('show');gift.classList.remove('open');document.getElementById('giftStage').style.opacity=1;document.getElementById('instruction').style.opacity=1;document.getElementById('headline').textContent='给小煤的一份礼物';document.getElementById('subline').textContent='在这个冬天，留一点温柔给你。'});
+</script>
+</body>
+</html>
